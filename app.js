@@ -16,7 +16,7 @@ function addBookToLibrary(title, author, pages, read, id) {
     library.push(book);
 };
 
-
+addBookToLibrary("The Hobbit", "Tolkien", 295, false, crypto.randomUUID());
 
 function createCard(book) {
     const card = document.createElement("div");
@@ -33,3 +33,11 @@ function createCard(book) {
     card.append(title, author, pages, read);
     section.append(card);
 }
+
+function addBook() {
+    library.map(book => {
+        createCard(book);
+    })
+};
+
+addBook();
