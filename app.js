@@ -1,6 +1,6 @@
 
 
-library = [];
+const library = [];
 
 function Book(title, author, pages, read, id) {
     this.title = title;
@@ -15,3 +15,21 @@ function addBookToLibrary(title, author, pages, read, id) {
 
     library.push(book);
 };
+
+
+
+function createCard(book) {
+    const card = document.createElement("div");
+    const title = document.createElement("h2");
+    const author = document.createElement("h4");
+    const pages = document.createElement("p");
+    const read = document.createElement("p");
+
+    title.textContent = book.title;
+    author.textContent = book.author;
+    pages.textContent = book.pages;
+    read.textContent = book.read ? "Readed" : "Not readed yet"
+
+    card.append(title, author, pages, read);
+    section.append(card);
+}
