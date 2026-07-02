@@ -1,4 +1,6 @@
-
+const section = document.querySelector("section");
+const inputs = document.querySelectorAll("input");
+const submit = document.querySelector(".submit");
 
 const library = [];
 
