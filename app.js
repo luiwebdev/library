@@ -2,6 +2,13 @@ const section = document.querySelector("section");
 const inputs = document.querySelectorAll("input");
 const submit = document.querySelector(".submit");
 
+const titleInput = document.querySelector("#title");
+const authorInput = document.querySelector("#author");
+const pagesInput = document.querySelector("#pages");
+// const readInput = document.querySelector('input[name="read"]:checked');
+const readedInput = document.querySelector("#readed");
+const notReadedInput = document.querySelector("#notreaded");
+
 const library = [];
 
 function Book(title, author, pages, read, id) {
@@ -15,10 +22,8 @@ function Book(title, author, pages, read, id) {
 function addBookToLibrary(title, author, pages, read, id) {
     let book = new Book(title, author, pages, read, id);
 
-    library.push(book);
+    library.unshift(book);
 };
-
-addBookToLibrary("The Hobbit", "Tolkien", 295, false, crypto.randomUUID());
 
 function createCard(book) {
     const card = document.createElement("div");
@@ -30,16 +35,42 @@ function createCard(book) {
     title.textContent = book.title;
     author.textContent = book.author;
     pages.textContent = book.pages;
-    read.textContent = book.read ? "Readed" : "Not readed yet"
+    read.textContent = book.read ? "Readed" : "Not readed yet";
 
     card.append(title, author, pages, read);
     section.append(card);
 }
 
-function addBook() {
+function addBookToPage() {
     library.map(book => {
         createCard(book);
     })
 };
 
-addBook();
+
+submit.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    const title = titleInput.value;
+    const author = authorInput.value;
+    const pages = pagesInput.value;
+    let read = "";
+
+    if (readedInput.checked) {
+        read = true;
+    } else {
+        read = false;
+    }
+
+    const id = crypto.randomUUID();
+
+
+
+    if (title !== "" && author !== "" && pages !== "" && read !== "") {
+        addBookToLibrary(title, author, pages, read, id);
+        addBookToPage();
+    }
+
+})
+
+console.log(library)
