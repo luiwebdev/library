@@ -31,22 +31,29 @@ function createCard(book) {
     const author = document.createElement("h4");
     const pages = document.createElement("p");
     const read = document.createElement("p");
+    const button = document.createElement("button");
 
     title.textContent = book.title;
     author.textContent = book.author;
     pages.textContent = book.pages;
     read.textContent = book.read ? "Readed" : "Not readed yet";
+    button.textContent = "remove";
 
-    card.append(title, author, pages, read);
+    card.append(title, author, pages, read, button);
     section.append(card);
+
+    button.addEventListener("click", (e) => {
+        library.map((book) => {
+            const index = library.indexOf(book);
+            library.splice(index, 1);
+            section.removeChild(card);
+        })
+    })
 }
 
-function addBookToPage() {
-    library.map(book => {
-        createCard(book);
-    })
-};
-
+// function removeBook(arr, index) {
+//     arr.splice(index, 1);
+// }
 
 submit.addEventListener("click", (e) => {
     e.preventDefault();
@@ -66,9 +73,9 @@ submit.addEventListener("click", (e) => {
 
 
 
-    if (title !== "" && author !== "" && pages !== "" && read !== "") {
+    if (title !== "" && author !== "" && pages !== "") {
         addBookToLibrary(title, author, pages, read, id);
-        addBookToPage();
+        createCard(library[0]);
     }
 
 })
