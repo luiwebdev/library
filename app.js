@@ -10,14 +10,7 @@ const booksSection = document.querySelector(".books");
 
 
 // store books
-const library = [
-    {
-        title: "Avatar",
-        author: "John",
-        pages: 123,
-        read: "Readed"
-    },
-];
+const library = [];
 
 function Book(title, author, pages, read, id) {
     this.title = title;
@@ -33,22 +26,36 @@ function addBookToLibrary(title, author, pages, read, id) {
     library.unshift(book);
 };
 
-function createBook(title, author, pages, read) {
+function renderBook() {
+    library.map(book => createBookCard(book.title, book.author, book.pages, book.read));
+}
+
+function clearDOM(elem) {
+    booksSection.replaceChildren();
+}
+
+function createBookCard(title, author, pages, read) {
+// function createBookCard(book) {
     const card = document.createElement("div");
     const bookTitle = document.createElement("h2");
     const bookAuthor = document.createElement("p");
     const bookPages = document.createElement("p");
     const bookRead = document.createElement("p");
+    const bookRemove = document.createElement("button");
 
     bookTitle.textContent = title;
     bookAuthor.textContent = author;
     bookPages.textContent = pages;
     bookRead.textContent = read;
+    bookRemove.textContent = "remove"
 
-    card.append(bookTitle, bookAuthor, bookPages, bookRead);
+    card.append(bookTitle, bookAuthor, bookPages, bookRead, bookRemove);
     booksSection.append(card);
 }
 
+function bookRemove(button) {
+    
+}
 
 submitButton.addEventListener("click", (event) => {
     event.preventDefault();
@@ -65,16 +72,18 @@ submitButton.addEventListener("click", (event) => {
         read = notreadInput.value;
     }
 
-    if (title !== "" && author !== "" && pages !== "") {
-        addBookToLibrary(title, author, pages, read, id);
-        console.log("Submit")
-    }
+    clearDOM();
+    addBookToLibrary(title, author, pages, read, id);
+    renderBook();
+
+    
 
 
-    // createBook(title, author, pages, read);
 
 
-   
+    
+
+
 
 
 
