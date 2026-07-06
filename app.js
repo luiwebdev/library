@@ -27,35 +27,57 @@ function addBookToLibrary(title, author, pages, read, id) {
 };
 
 function renderBook() {
-    library.map(book => createBookCard(book.title, book.author, book.pages, book.read));
+    library.map(book => createBookCard(book.title, book.author, book.pages, book.read, book.id));
 }
 
 function clearDOM(elem) {
     booksSection.replaceChildren();
 }
 
-function createBookCard(title, author, pages, read) {
-// function createBookCard(book) {
+function createBookCard(title, author, pages, read, id) {
+    // function createBookCard(book) {
     const card = document.createElement("div");
     const bookTitle = document.createElement("h2");
     const bookAuthor = document.createElement("p");
     const bookPages = document.createElement("p");
     const bookRead = document.createElement("p");
-    const bookRemove = document.createElement("button");
+    const removeButton = document.createElement("button");
 
     bookTitle.textContent = title;
     bookAuthor.textContent = author;
     bookPages.textContent = pages;
     bookRead.textContent = read;
-    bookRemove.textContent = "remove"
+    removeButton.textContent = "remove";
 
-    card.append(bookTitle, bookAuthor, bookPages, bookRead, bookRemove);
+    removeButton.addEventListener("click", () => {
+        bookRemove(id, card);
+    })
+
+    card.append(bookTitle, bookAuthor, bookPages, bookRead, removeButton);
     booksSection.append(card);
 }
 
-function bookRemove(button) {
-    
+function bookRemove(id, card) {
+    const index = library.findIndex(book => book.id === id);
+    console.log(id);
+    console.log(index);
+
+    if (index !== -1) {
+        library.splice(index, 1);
+        card.remove();
+    }
+
+
+
+    console.log(library)
+
+
+
 }
+
+// if (index !== -1) {
+//     library.splice(index, 1);
+// }
 
 submitButton.addEventListener("click", (event) => {
     event.preventDefault();
@@ -75,19 +97,8 @@ submitButton.addEventListener("click", (event) => {
     clearDOM();
     addBookToLibrary(title, author, pages, read, id);
     renderBook();
-
-    
-
-
-
-
-    
-
-
-
-
-
     console.log(library);
 })
+
 
 
