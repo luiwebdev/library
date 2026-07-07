@@ -5,6 +5,7 @@ const authorInput = document.querySelector("#author");
 const pagesInput = document.querySelector("#pages");
 const readInput = document.querySelector("#readed");
 const notreadInput = document.querySelector("#notreaded");
+const form = document.querySelector("form");
 
 const booksSection = document.querySelector(".books");
 
@@ -26,13 +27,13 @@ function Book(title, author, pages, read, id) {
 function addBookToLibrary(title, author, pages, read, id) {
     const book = new Book(title, author, pages, read, id);
 
-    library.unshift(book);
+    library.push(book);
 };
 
 // Add book to the DOM
-function renderBook() {
-    library.map(book => createBookCard(book.title, book.author, book.pages, book.read, book.id));
-}
+// function renderBook() {
+//     library.map(book => createBookCard(book.title, book.author, book.pages, book.read, book.id));
+// }
 
 // Create book card
 function createBookCard(title, author, pages, read, id) {
@@ -64,13 +65,14 @@ function createBookCard(title, author, pages, read, id) {
 }
 
 // Clear DOM before add another book to the DOM
-function clearDOM(elem) {
-    booksSection.replaceChildren();
-}
+// function clearDOM(elem) {
+//     booksSection.replaceChildren();
+// }
 
 // Button to remove the book
 function bookRemove(id, card) {
     const index = library.findIndex(book => book.id === id);
+    console.log(index);
 
     if (index !== -1) {
         library.splice(index, 1);
@@ -99,19 +101,17 @@ submitButton.addEventListener("click", (event) => {
     const title = titleInput.value;
     const author = authorInput.value;
     const pages = pagesInput.value;
-    let read = "";
+    let read = readInput.checked ? readInput.value : notreadInput.value;
     const id = crypto.randomUUID();
 
-    if (readInput.checked) {
-        read = readInput.value;
-    } else {
-        read = notreadInput.value;
-    }
-
-    clearDOM();
+    // clearDOM();
     addBookToLibrary(title, author, pages, read, id);
-    renderBook();
+    // renderBook();
+    createBookCard(title, author, pages, read, id);
+
+    form.reset();
 })
+
 
 
 
