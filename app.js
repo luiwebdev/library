@@ -23,6 +23,10 @@ function Book(title, author, pages, read, id) {
     this.id = id;
 };
 
+Book.prototype.toggleRead = function() {
+    this.read = !this.read;
+}
+
 // Create Book and add to the array
 function addBookToLibrary(title, author, pages, read, id) {
     const book = new Book(title, author, pages, read, id);
@@ -85,13 +89,8 @@ function changeStatus(id, readTextElement) {
     const book = library.find((book) => book.id === id);
 
     if (book) {
-        if (book.read === "Readed") {
-            book.read = "Not readed yet";
-        } else {
-            book.read = "Readed";
-        }
-
-        readTextElement.textContent = book.read;
+        book.toggleRead();
+        readTextElement.textContent = book.read ? "Readed" : "Not readed yet";
     }
 }
 
