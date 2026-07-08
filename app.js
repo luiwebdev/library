@@ -8,11 +8,11 @@ const notreadInput = document.querySelector("#notreaded");
 const form = document.querySelector("form");
 
 const booksSection = document.querySelector(".books");
+const warningMessage = document.createElement("p");
 
 
 // array to store books
 const library = [];
-
 
 // Book constructor
 function Book(title, author, pages, read, id) {
@@ -76,7 +76,6 @@ function createBookCard(title, author, pages, read, id) {
 // Button to remove the book
 function bookRemove(id, card) {
     const index = library.findIndex(book => book.id === id);
-    console.log(index);
 
     if (index !== -1) {
         library.splice(index, 1);
@@ -85,13 +84,17 @@ function bookRemove(id, card) {
 }
 
 function changeStatus(id, readTextElement) {
-
     const book = library.find((book) => book.id === id);
 
     if (book) {
         book.toggleRead();
         readTextElement.textContent = book.read ? "Readed" : "Not readed yet";
     }
+}
+
+function showWarningMessage() {
+    warningMessage.textContent = "Please, fill the form!";
+    form.append(warningMessage);
 }
 
 submitButton.addEventListener("click", (event) => {
@@ -103,12 +106,21 @@ submitButton.addEventListener("click", (event) => {
     let read = readInput.checked ? readInput.value : notreadInput.value;
     const id = crypto.randomUUID();
 
-    // clearDOM();
-    addBookToLibrary(title, author, pages, read, id);
-    // renderBook();
-    createBookCard(title, author, pages, read, id);
+    if (title !== "" && author !== "" && pages !== "") {
+        
+        if (warningMessage) {
+            warningMessage.remove();
+        }
+        addBookToLibrary(title, author, pages, read, id);
+        createBookCard(title, author, pages, read, id);
+        form.reset();
+    } else {
+        showWarningMessage();
+    }
 
-    form.reset();
+    // clearDOM();
+    // renderBook();
+
 })
 
 
